@@ -118,10 +118,10 @@
     },
     {
       "customType": "regex",
-      "description": "Proto version pinned by the moonrepo or BarretoTech setup-toolchain action",
+      "description": "Proto version pinned by the moonrepo/setup-toolchain action",
       "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
       "matchStrings": [
-        "uses: (?:moonrepo|BarretoTech)/setup-toolchain@\\S+[^\n]*\n\\s+with:\n(?:\\s+[\\w-]+:[^\n]*\n)*?\\s+proto-version: (?<currentValue>\\S+)"
+        "uses: moonrepo/setup-toolchain@\\S+[^\n]*\n\\s+with:\n(?:\\s+[\\w-]+:[^\n]*\n)*?\\s+proto-version: (?<currentValue>\\S+)"
       ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "moonrepo/proto",
