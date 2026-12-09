@@ -44,6 +44,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 - **Non-major production dependencies grouped** into a single PR per repo
 - **Node.js, npm, and GitHub CLI minor and patch updates grouped** into a single PR
 - **Bun, Archgate CLI, Moon, and Proto pins grouped** by tool so the pins for each tool update together; the Bun group also includes `@types/bun`
+- **Commitlint packages grouped** into a single PR, whichever manager reads them, so a workspace `package.json` and an isolated CI manifest move together
 - **Docs dependencies grouped** into a single PR, committed as `chore(deps)` so a docs-site bump never triggers a release
 - **GitHub Actions grouped** into a single PR
 - **Java/Maven dependencies grouped** into a single PR (all update types)
@@ -60,7 +61,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 
 | File | Pins tracked by the preset's regex managers |
 | --- | --- |
-| `.prototools` | Zizmor, Stripe CLI, and Archgate CLI versions; tagged `github://archgate/proto-plugin@v…` references |
+| `.prototools` | Zizmor, Stripe CLI, and Archgate CLI versions; tagged `github://archgate/proto-plugin@v…` references; release URLs of the Barreto Tech Stripe and Zizmor Proto plugins (`…/releases/download/v…/plugin.toml`) |
 | `.archgate/version` | Archgate CLI version |
 | `.moon/workspace.yml` | Moon version in `versionConstraint` |
 | `.moon/toolchains.yml` | Proto version in `proto.version` |
