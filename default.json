@@ -203,9 +203,17 @@
       "prPriority": 10
     },
     {
-      "description": "Pin GitHub Actions to SHA digests for supply-chain security",
+      "description": "Pin GitHub Actions to SHA digests for supply-chain security. A `with:` version input (depType uses-with, such as setup-toolchain's proto-version) cannot hold a digest, and Renovate looks one up for its tag without the release's v prefix, which fails",
       "matchManagers": ["github-actions"],
+      "matchDepTypes": ["!uses-with"],
       "pinDigests": true
+    },
+    {
+      "description": "The regex manager above tracks setup-toolchain's proto-version in the proto group, so the github-actions manager's copy of the same pin is off",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["moonrepo/proto"],
+      "enabled": false
     },
     {
       "description": "SLSA reusable workflow MUST stay tag-pinned — generate-builder.sh rejects non-tag refs (slsa-framework/slsa-github-generator#150)",

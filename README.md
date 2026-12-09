@@ -35,7 +35,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 - **OpenSSF Scorecard** badges on PRs for supply-chain visibility
 - **OSV vulnerability alerts** enabled
 - **Vulnerability PRs** skip both the release-age delay **and** the monthly schedule (`schedule: ["at any time"]`), and get priority `10`
-- **GitHub Actions pinned to SHA digests**
+- **GitHub Actions pinned to SHA digests**: actions, reusable workflows and workflow images. Versions passed in `with:` inputs stay versions, since they cannot hold a digest
 - **Major updates require dashboard approval** before PRs are created
 
 ### Noise reduction
@@ -66,7 +66,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 | `.moon/toolchains.yml` | Proto version in `proto.version` |
 | `.github/workflows/*.yml` and `*.yaml` | `proto-version` passed to `moonrepo/setup-toolchain` |
 
-Renovate's built-in [Proto manager](https://docs.renovatebot.com/modules/manager/proto/) handles supported tools in `.prototools`, including Bun, GitHub CLI, Node.js, npm, Moon, and Proto. The native `bun` and `npm` managers share a `package.json` extractor that handles `engines.bun`. The preset does not extract those pins a second time. Untagged Archgate plugin references and version aliases such as `latest` are not updated by the custom managers.
+Renovate's built-in [Proto manager](https://docs.renovatebot.com/modules/manager/proto/) handles supported tools in `.prototools`, including Bun, GitHub CLI, Node.js, npm, Moon, and Proto. The native `bun` and `npm` managers share a `package.json` extractor that handles `engines.bun`. The preset does not extract those pins a second time. The native GitHub Actions manager also reads `moonrepo/setup-toolchain`'s `proto-version`; that copy is turned off, so the regex manager alone updates it with the other Proto pins. Untagged Archgate plugin references and version aliases such as `latest` are not updated by the custom managers.
 
 ### Ignored paths
 
