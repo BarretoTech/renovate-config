@@ -17,6 +17,10 @@
   "automergeSchedule": [
     "* 0-5 25-31 * 0"
   ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 25-31 * 0"]
+  },
   "semanticCommits": "enabled",
   "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 20,
@@ -157,12 +161,6 @@
       "matchPackageNames": ["oven-sh/bun", "@types/bun", "bun"]
     },
     {
-      "description": "Group Node.js, npm and GitHub CLI minor and patch updates",
-      "groupName": "prototools toolchain",
-      "matchPackageNames": ["node", "npm", "cli/cli"],
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
       "description": "Group Archgate CLI pins in .archgate/version and .prototools",
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["archgate/cli"],
@@ -181,39 +179,9 @@
       "groupName": "proto"
     },
     {
-      "description": "Group all non-major devDependencies into a single PR per repo",
-      "groupName": "devDependencies (non-major)",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": ["!@types/bun"]
-    },
-    {
-      "description": "Group all non-major production dependencies into a single PR per repo",
-      "groupName": "dependencies (non-major)",
-      "matchDepTypes": ["dependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": ["!bun"]
-    },
-    {
       "description": "Group every Commitlint package, whichever manager reads it (a workspace package.json through bun, an isolated CI manifest through npm), so all its pins update in one PR. It follows the dependency groups so that it wins over them",
       "matchPackageNames": ["@commitlint/{/,}**"],
       "groupName": "commitlint"
-    },
-    {
-      "description": "Automerge non-major updates for linting, formatting, and type packages",
-      "matchPackageNames": [
-        "oxlint",
-        "oxfmt",
-        "prettier",
-        "prettier-plugin-astro",
-        "eslint",
-        "@commitlint/{/,}**",
-        "commitizen",
-        "/^@types\\//"
-      ],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "automergeType": "pr"
     },
     {
       "description": "Label and require review for major updates",
@@ -290,6 +258,13 @@
       "groupName": "ruby dependencies",
       "matchManagers": ["bundler"],
       "separateMajorMinor": false
+    },
+    {
+      "description": "One PR a month for every non-major update (minor, patch, pins and digests) of every manager. It is the last rule, so it wins over the per-tool groups above, which still group major updates. Security fixes keep their own immediate PRs (vulnerabilityAlerts sets no group), and lock file maintenance always gets a branch of its own",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest", "bump"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major"
     }
   ]
 }
