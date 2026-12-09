@@ -26,7 +26,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 - Pin Docker image digests
 - Pin GitHub Action digests
 - npm minimum release age (overridden to **7 days** — see below)
-- Weekly lock file maintenance
+- Lock file maintenance, moved from weekly to the **monthly** window (see below)
 - Config migration PRs
 
 ### Security hardening
@@ -40,20 +40,16 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 
 ### Noise reduction
 
-- **Non-major devDependencies grouped** into a single PR per repo
-- **Non-major production dependencies grouped** into a single PR per repo
-- **Node.js, npm, and GitHub CLI minor and patch updates grouped** into a single PR
-- **Bun, Archgate CLI, Moon, and Proto pins grouped** by tool so the pins for each tool update together; the Bun group also includes `@types/bun`
-- **Commitlint packages grouped** into a single PR, whichever manager reads them, so a workspace `package.json` and an isolated CI manifest move together
-- **Docs dependencies grouped** into a single PR, committed as `chore(deps)` so a docs-site bump never triggers a release
-- **GitHub Actions grouped** into a single PR
-- **Java/Maven dependencies grouped** into a single PR (all update types)
-- **.NET/NuGet dependencies grouped** into a single PR (all update types)
-- **Python dependencies grouped** into a single PR (all update types)
-- **Go module dependencies grouped** into a single PR (all update types)
-- **Ruby/Bundler dependencies grouped** into a single PR (all update types)
-- **Linters, formatters, and type packages auto-merged** on minor/patch
-- **Schedule:** PRs created **only on the last Sunday of the month** (Sunday between the 25th and 31st, before 6am Europe/Oslo)
+- **One PR a month for every non-major update:** minor, patch, pin and digest updates of every manager go to a single `all non-major dependencies` PR (`renovate/all-non-major`). If it breaks the build, fix the repository on that branch rather than splitting the update
+- **Lock file maintenance** is the only other monthly PR: Renovate always gives it a branch of its own
+- **Security fixes** stay separate and immediate (see Security hardening)
+- **Major updates** wait for dashboard approval. Once approved, they are grouped by tool or ecosystem:
+  - Bun, Archgate CLI, Moon, and Proto pins by tool, so the pins for each tool update together; the Bun group also includes `@types/bun`
+  - Commitlint packages, whichever manager reads them, so a workspace `package.json` and an isolated CI manifest move together
+  - Docs dependencies, committed as `chore(deps)` so a docs-site bump never triggers a release
+  - GitHub Actions
+  - Java/Maven, .NET/NuGet, Python, Go module, and Ruby/Bundler dependencies, one PR per ecosystem
+- **Schedule:** PRs, lock file maintenance included, created **only on the last Sunday of the month** (Sunday between the 25th and 31st, before 6am Europe/Oslo)
 - **Automerges** are batched into the same monthly window
 - **Rate limited:** max 20 concurrent PRs, no per-hour cap (so the full monthly batch can land in one run)
 
