@@ -97,6 +97,28 @@
     },
     {
       "customType": "regex",
+      "description": "Barreto Tech Stripe Proto plugin release URL pinned in .prototools",
+      "managerFilePatterns": ["/^\\.prototools$/"],
+      "matchStrings": [
+        "(?m)^stripe\\s*=\\s*\"https://github\\.com/BarretoTech/proto-stripe-plugin/releases/download/v(?<currentValue>[^/\"]+)/plugin\\.toml\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "BarretoTech/proto-stripe-plugin",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Barreto Tech Zizmor Proto plugin release URL pinned in .prototools",
+      "managerFilePatterns": ["/^\\.prototools$/"],
+      "matchStrings": [
+        "(?m)^zizmor\\s*=\\s*\"https://github\\.com/BarretoTech/proto-zizmor-plugin/releases/download/v(?<currentValue>[^/\"]+)/plugin\\.toml\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "BarretoTech/proto-zizmor-plugin",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
       "description": "Moon version pinned by .moon/workspace.yml versionConstraint",
       "managerFilePatterns": ["/^\\.moon/workspace\\.yml$/"],
       "matchStrings": ["(?m)^versionConstraint:\\s*\"(?<currentValue>[^\"]+)\""],
@@ -173,6 +195,11 @@
       "matchPackageNames": ["!bun"]
     },
     {
+      "description": "Group every Commitlint package, whichever manager reads it (a workspace package.json through bun, an isolated CI manifest through npm), so all its pins update in one PR. It follows the dependency groups so that it wins over them",
+      "matchPackageNames": ["@commitlint/{/,}**"],
+      "groupName": "commitlint"
+    },
+    {
       "description": "Automerge non-major updates for linting, formatting, and type packages",
       "matchPackageNames": [
         "oxlint",
@@ -203,9 +230,17 @@
       "prPriority": 10
     },
     {
-      "description": "Pin GitHub Actions to SHA digests for supply-chain security",
+      "description": "Pin GitHub Actions to SHA digests for supply-chain security. A `with:` version input (depType uses-with, such as setup-toolchain's proto-version) cannot hold a digest, and Renovate looks one up for its tag without the release's v prefix, which fails",
       "matchManagers": ["github-actions"],
+      "matchDepTypes": ["!uses-with"],
       "pinDigests": true
+    },
+    {
+      "description": "The regex manager above tracks setup-toolchain's proto-version in the proto group, so the github-actions manager's copy of the same pin is off",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["moonrepo/proto"],
+      "enabled": false
     },
     {
       "description": "SLSA reusable workflow MUST stay tag-pinned — generate-builder.sh rejects non-tag refs (slsa-framework/slsa-github-generator#150)",
