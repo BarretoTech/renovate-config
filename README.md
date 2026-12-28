@@ -25,13 +25,13 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 - Pin devDependencies
 - Pin Docker image digests
 - Pin GitHub Action digests
-- npm minimum release age (overridden to **7 days** — see below)
+- npm minimum release age of **3 days** (see below)
 - Lock file maintenance, moved from weekly to the **monthly** window (see below)
 - Config migration PRs
 
 ### Security hardening
 
-- **7-day minimum release age** for all updates (overrides the 3-day `config:best-practices` default)
+- **7-day minimum release age** for all updates except npm. npm major, minor and patch updates wait **3 days**, set by a package rule in `config:best-practices`, which wins over the top-level setting. That covers the [72 hours](https://docs.npmjs.com/policies/unpublish) in which npm lets authors unpublish a new package
 - **OpenSSF Scorecard** badges on PRs for supply-chain visibility
 - **OSV vulnerability alerts** enabled
 - **Vulnerability PRs** skip both the release-age delay **and** the monthly schedule (`schedule: ["at any time"]`), and get priority `10`
