@@ -190,6 +190,12 @@
       "automerge": false
     },
     {
+      "description": "Wait 7 days for npm too: config:best-practices extends security:minimumReleaseAgeNpm, whose package rule sets 3 days and wins over the top-level minimumReleaseAge. Only these update types are listed, because that preset exempts the npm ones without a release timestamp (pin, replacement, bump, lockfileUpdate), which would otherwise stay pending forever",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Label security/vulnerability PRs and bypass the monthly schedule so fixes ship immediately",
       "matchCategories": ["security"],
       "addLabels": ["security"],

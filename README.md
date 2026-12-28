@@ -31,7 +31,7 @@ Extends [`config:best-practices`](https://docs.renovatebot.com/presets-config/#c
 
 ### Security hardening
 
-- **7-day minimum release age** for all updates (overrides the 3-day `config:best-practices` default)
+- **7-day minimum release age** for all updates. A package rule repeats it for npm, because `config:best-practices` sets 3 days for npm in a package rule, which wins over the top-level setting. npm pins and replacements stay exempt, because Renovate has no release timestamp for them
 - **OpenSSF Scorecard** badges on PRs for supply-chain visibility
 - **OSV vulnerability alerts** enabled
 - **Vulnerability PRs** skip both the release-age delay **and** the monthly schedule (`schedule: ["at any time"]`), and get priority `10`
